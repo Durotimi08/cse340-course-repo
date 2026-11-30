@@ -1,0 +1,28 @@
+<%- include('partials/header') %>
+
+<main>
+    <h1><%= projectDetails.title %></h1>
+
+    <p><%= projectDetails.description %></p>
+    <p>Date: <%= projectDetails.project_date.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' }) %></p>
+    <p>Location: <%= projectDetails.location %></p>
+    <p>Organized by
+        <a href="/organization/<%= projectDetails.organization_id %>"><%= projectDetails.organization_name %></a>
+    </p>
+
+    <h2>Categories</h2>
+    <% if (categories.length > 0) { %>
+        <ul class="category-tags">
+            <% categories.forEach((category) => { %>
+                <li><a href="/category/<%= category.category_id %>"><%= category.name %></a></li>
+            <% }); %>
+        </ul>
+    <% } else { %>
+        <p>This service project has no categories yet.</p>
+    <% } %>
+
+    <p><a href="/projects">Back to upcoming service projects</a></p>
+
+</main>
+
+<%- include('partials/footer') %>
