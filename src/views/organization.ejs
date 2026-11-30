@@ -22,6 +22,10 @@
         <p>This organization has no service projects yet.</p>
     <% } %>
 
+    <% if (isLoggedIn && user.role_name === 'admin') { %>
+        <p><a href="/edit-organization/<%= organizationDetails.organization_id %>">Edit this organization</a></p>
+    <% } %>
+
     <p><a href="/organizations">Back to all organizations</a></p>
 
 </main>

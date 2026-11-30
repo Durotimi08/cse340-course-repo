@@ -21,6 +21,10 @@
         <p>This service project has no categories yet.</p>
     <% } %>
 
+    <% if (isLoggedIn && user.role_name === 'admin') { %>
+        <p><a href="/edit-project/<%= projectDetails.project_id %>">Edit this service project</a></p>
+    <% } %>
+
     <p><a href="/projects">Back to upcoming service projects</a></p>
 
 </main>
