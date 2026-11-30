@@ -82,4 +82,41 @@ const getProjectsByCategoryId = async(categoryId) => {
     return result.rows;
 }
 
-export {getAllProjects, getProjectsByOrganizationId, getUpcomingProjects, getProjectDetails, getProjectsByCategoryId}
+const createProject = async(organizationId, title, description, location, projectDate) => {
+    const query = `
+        INSERT INTO public.project (organization_id, title, description, location, project_date)
+      VALUES ($1, $2, $3, $4, $5)
+      RETURNING project_id;
+    `;
+
+    const queryParams = [organizationId, title, description, location, projectDate];
+
+    const result = await db.query(query, queryParams);
+
+    if (result.rows.length === 0) {
+        throw new Error('Failed to create service project');
+    }
+
+    return result.rows[0].project_id;
+}
+
+const updateProject = async(projectId, organizationId, title, description, location, projectDate) => {
+    const query = `
+        UPDATE public.project
+      SET organization_id = $2, title = $3, description = $4, location = $5, project_date = $6
+      WHERE project_id = $1
+      RETURNING project_id;
+    `;
+
+    const queryParams = [projectId, organizationId, title, description, location, projectDate];
+
+    const result = await db.query(query, queryParams);
+
+    if (result.rows.length === 0) {
+        throw new Error('Failed to update service project');
+    }
+
+    return result.rows[0].project_id;
+}
+
+export {getAllProjects, getProjectsByOrganizationId, getUpcomingProjects, getProjectDetails, getProjectsByCategoryId, createProject, updateProject}
