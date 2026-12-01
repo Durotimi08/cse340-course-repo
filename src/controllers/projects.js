@@ -1,6 +1,6 @@
 import { body, validationResult } from 'express-validator';
-import { getUpcomingProjects, getProjectDetails, createProject, updateProject } from '../models/projects.js';
-import { getCategoriesByProjectId } from '../models/categories.js';
+import { getUpcomingProjects, getProjectDetails, createProject, updateProject, getProjectCategoryIds, updateProjectCategories } from '../models/projects.js';
+import { getCategoriesByProjectId, getAllCategories } from '../models/categories.js';
 import { getAllOrganizations } from '../models/organizations.js';
 
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
@@ -137,6 +137,70 @@ const processEditProjectForm = async (req, res) => {
     res.redirect(`/project/${projectId}`);
 };
 
+const showEditProjectCategoriesForm = async (req, res, next) => {
+    const projectId = req.params.id;
+
+    if (!/^\d+$/.test(projectId)) {
+        const err = new Error('Page Not Found');
+        err.status = 404;
+        return next(err);
+    }
+
+    const projectDetails = await getProjectDetails(projectId);
+
+    if (!projectDetails) {
+        const err = new Error('Page Not Found');
+        err.status = 404;
+        return next(err);
+    }
+
+    const categories = await getAllCategories();
+    const assignedCategoryIds = await getProjectCategoryIds(projectId);
+    const title = 'Assign Categories';
+
+    res.render('edit-project-categories', { title, projectDetails, categories, assignedCategoryIds });
+};
+
+const processEditProjectCategoriesForm = async (req, res, next) => {
+    const projectId = req.params.id;
+
+    if (!/^\d+$/.test(projectId)) {
+        const err = new Error('Page Not Found');
+        err.status = 404;
+        return next(err);
+    }
+
+    const projectDetails = await getProjectDetails(projectId);
+
+    if (!projectDetails) {
+        const err = new Error('Page Not Found');
+        err.status = 404;
+        return next(err);
+    }
+
+    const submittedIds = req.body.categoryIds;
+    let selectedIds = [];
+
+    if (Array.isArray(submittedIds)) {
+        selectedIds = submittedIds;
+    } else if (submittedIds !== undefined) {
+        selectedIds = [submittedIds];
+    }
+
+    const categories = await getAllCategories();
+    const validIds = categories.map((category) => category.category_id);
+    const categoryIds = selectedIds
+        .filter((id) => /^\d+$/.test(id))
+        .map((id) => Number(id))
+        .filter((id) => validIds.includes(id));
+
+    await updateProjectCategories(projectId, categoryIds);
+
+    req.flash('success', 'Category assignments updated successfully!');
+
+    res.redirect(`/project/${projectId}`);
+};
+
 export {
     showProjectsPage,
     showProjectDetailsPage,
@@ -144,5 +208,7 @@ export {
     processNewProjectForm,
     showEditProjectForm,
     processEditProjectForm,
-    projectValidation
+    projectValidation,
+    showEditProjectCategoriesForm,
+    processEditProjectCategoriesForm
 };

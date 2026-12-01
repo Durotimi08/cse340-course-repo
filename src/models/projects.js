@@ -119,4 +119,36 @@ const updateProject = async(projectId, organizationId, title, description, locat
     return result.rows[0].project_id;
 }
 
-export {getAllProjects, getProjectsByOrganizationId, getUpcomingProjects, getProjectDetails, getProjectsByCategoryId, createProject, updateProject}
+const getProjectCategoryIds = async(projectId) => {
+    const query = `
+        SELECT category_id
+      FROM public.project_category
+      WHERE project_id = $1;
+    `;
+
+    const queryParams = [projectId];
+
+    const result = await db.query(query, queryParams);
+
+    return result.rows.map((row) => row.category_id);
+}
+
+const updateProjectCategories = async(projectId, categoryIds) => {
+    const deleteQuery = `
+        DELETE FROM public.project_category
+      WHERE project_id = $1;
+    `;
+
+    await db.query(deleteQuery, [projectId]);
+
+    const insertQuery = `
+        INSERT INTO public.project_category (project_id, category_id)
+      VALUES ($1, $2);
+    `;
+
+    for (const categoryId of categoryIds) {
+        await db.query(insertQuery, [projectId, categoryId]);
+    }
+}
+
+export {getAllProjects, getProjectsByOrganizationId, getUpcomingProjects, getProjectDetails, getProjectsByCategoryId, createProject, updateProject, getProjectCategoryIds, updateProjectCategories}

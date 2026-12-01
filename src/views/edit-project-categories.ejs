@@ -1,0 +1,26 @@
+<%- include('partials/header') %>
+
+<main>
+    <h1><%= title %></h1>
+
+    <h2><%= projectDetails.title %></h2>
+
+    <form action="/edit-project-categories/<%= projectDetails.project_id %>" method="POST">
+        <fieldset>
+            <legend>Categories</legend>
+            <% categories.forEach((category) => { %>
+                <div class="form-check">
+                    <input type="checkbox" id="category-<%= category.category_id %>" name="categoryIds" value="<%= category.category_id %>" <%= assignedCategoryIds.includes(category.category_id) ? 'checked' : '' %>>
+                    <label for="category-<%= category.category_id %>"><%= category.name %></label>
+                </div>
+            <% }); %>
+        </fieldset>
+
+        <button type="submit">Save Category Assignments</button>
+    </form>
+
+    <p><a href="/project/<%= projectDetails.project_id %>">Back to service project</a></p>
+
+</main>
+
+<%- include('partials/footer') %>
