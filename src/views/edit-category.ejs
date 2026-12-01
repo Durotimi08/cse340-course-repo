@@ -6,7 +6,7 @@
     <form action="/edit-category/<%= categoryDetails.category_id %>" method="POST">
         <div class="form-group">
             <label for="name">Category Name</label>
-            <input type="text" id="name" name="name" value="<%= categoryDetails.name %>" minlength="3" maxlength="100" required>
+            <input type="text" id="name" name="name" value="<%= categoryDetails.name %>" maxlength="100" required>
         </div>
 
         <button type="submit">Update Category</button>
