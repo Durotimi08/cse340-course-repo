@@ -1,5 +1,6 @@
 import bcrypt from 'bcrypt';
 import { createUser, authenticateUser, getAllUsers } from '../models/users.js';
+import { getProjectsByVolunteer } from '../models/volunteers.js';
 
 const saltRounds = 10;
 
@@ -94,8 +95,9 @@ const requireRole = (roleName) => {
 const showDashboard = async (req, res) => {
     const { name, email } = req.session.user;
     const title = 'Dashboard';
+    const volunteerProjects = await getProjectsByVolunteer(req.session.user.user_id);
 
-    res.render('dashboard', { title, name, email });
+    res.render('dashboard', { title, name, email, volunteerProjects });
 };
 
 const showUsersPage = async (req, res) => {

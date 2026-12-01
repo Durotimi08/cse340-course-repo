@@ -1,12 +1,5 @@
-import { addVolunteer, removeVolunteer, getProjectsByVolunteer } from '../models/volunteers.js';
+import { addVolunteer, removeVolunteer } from '../models/volunteers.js';
 import { getProjectDetails } from '../models/projects.js';
-
-const showVolunteeringPage = async (req, res) => {
-    const projects = await getProjectsByVolunteer(req.session.user.user_id);
-    const title = 'My Volunteering';
-
-    res.render('volunteering', { title, projects });
-};
 
 const processAddVolunteerForm = async (req, res, next) => {
     const projectId = req.params.id;
@@ -45,7 +38,7 @@ const processRemoveVolunteerForm = async (req, res, next) => {
 
     req.flash('success', 'You are no longer volunteering for this service project.');
 
-    res.redirect(req.body.returnTo === 'volunteering' ? '/volunteering' : `/project/${projectId}`);
+    res.redirect(req.query.from === 'dashboard' ? '/dashboard' : `/project/${projectId}`);
 };
 
-export { showVolunteeringPage, processAddVolunteerForm, processRemoveVolunteerForm };
+export { processAddVolunteerForm, processRemoveVolunteerForm };

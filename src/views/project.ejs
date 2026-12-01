@@ -23,13 +23,10 @@
 
     <% if (isLoggedIn) { %>
         <% if (isVolunteer) { %>
-            <form action="/remove-volunteer/<%= projectDetails.project_id %>" method="POST">
-                <button type="submit">Remove my volunteering</button>
-            </form>
+            <p>You are volunteering for this project.</p>
+            <p><a href="/remove-volunteer/<%= projectDetails.project_id %>">Remove me as a volunteer</a></p>
         <% } else { %>
-            <form action="/add-volunteer/<%= projectDetails.project_id %>" method="POST">
-                <button type="submit">Volunteer for this project</button>
-            </form>
+            <p><a href="/add-volunteer/<%= projectDetails.project_id %>">Volunteer for this project</a></p>
         <% } %>
     <% } %>
 
