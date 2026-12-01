@@ -21,6 +21,18 @@
         <p>This service project has no categories yet.</p>
     <% } %>
 
+    <% if (isLoggedIn) { %>
+        <% if (isVolunteer) { %>
+            <form action="/remove-volunteer/<%= projectDetails.project_id %>" method="POST">
+                <button type="submit">Remove my volunteering</button>
+            </form>
+        <% } else { %>
+            <form action="/add-volunteer/<%= projectDetails.project_id %>" method="POST">
+                <button type="submit">Volunteer for this project</button>
+            </form>
+        <% } %>
+    <% } %>
+
     <% if (isLoggedIn && user.role_name === 'admin') { %>
         <p><a href="/edit-project/<%= projectDetails.project_id %>">Edit this service project</a></p>
         <p><a href="/edit-project-categories/<%= projectDetails.project_id %>">Update categories for this project</a></p>

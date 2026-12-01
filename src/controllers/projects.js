@@ -2,6 +2,7 @@ import { body, validationResult } from 'express-validator';
 import { getUpcomingProjects, getProjectDetails, createProject, updateProject, getProjectCategoryIds, updateProjectCategories } from '../models/projects.js';
 import { getCategoriesByProjectId, getAllCategories } from '../models/categories.js';
 import { getAllOrganizations } from '../models/organizations.js';
+import { isProjectVolunteer } from '../models/volunteers.js';
 
 const NUMBER_OF_UPCOMING_PROJECTS = 5;
 
@@ -62,8 +63,13 @@ const showProjectDetailsPage = async (req, res, next) => {
 
     const categories = await getCategoriesByProjectId(projectId);
     const title = projectDetails.title;
+    let isVolunteer = false;
 
-    res.render('project', { title, projectDetails, categories });
+    if (req.session.user) {
+        isVolunteer = await isProjectVolunteer(req.session.user.user_id, projectId);
+    }
+
+    res.render('project', { title, projectDetails, categories, isVolunteer });
 };
 
 const showNewProjectForm = async (req, res) => {

@@ -30,6 +30,11 @@ import {
     processEditCategoryForm,
     categoryValidation
 } from './controllers/categories.js';
+import {
+    showVolunteeringPage,
+    processAddVolunteerForm,
+    processRemoveVolunteerForm
+} from './controllers/volunteers.js';
 import { testErrorPage } from './controllers/errors.js';
 import {
     showUserRegistrationForm,
@@ -73,6 +78,10 @@ router.get('/new-category', requireAdmin, showNewCategoryForm);
 router.post('/new-category', requireAdmin, categoryValidation, processNewCategoryForm);
 router.get('/edit-category/:id', requireAdmin, showEditCategoryForm);
 router.post('/edit-category/:id', requireAdmin, categoryValidation, processEditCategoryForm);
+
+router.get('/volunteering', requireLogin, showVolunteeringPage);
+router.post('/add-volunteer/:id', requireLogin, processAddVolunteerForm);
+router.post('/remove-volunteer/:id', requireLogin, processRemoveVolunteerForm);
 
 router.get('/register', showUserRegistrationForm);
 router.post('/register', processUserRegistrationForm);

@@ -6,6 +6,11 @@
     <p>Welcome back, <%= name %>.</p>
     <p>You are signed in as <%= email %>.</p>
 
+    <h2>My Volunteering</h2>
+    <ul>
+        <li><a href="/volunteering">See the projects I have volunteered for</a></li>
+    </ul>
+
     <% if (user.role_name === 'admin') { %>
         <h2>Administration</h2>
         <ul>
